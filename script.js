@@ -1,4 +1,4 @@
-// Script Management Platform - Main JavaScript
+// Cronus Zen GPC Script Manager - Main JavaScript
 
 class ScriptManager {
     constructor() {
@@ -94,54 +94,79 @@ class ScriptManager {
         if (this.scripts.length === 0) {
             const sampleScript = {
                 id: Date.now(),
-                name: 'Sample Automation Script',
-                content: `// Sample Automation Script
-// This is an example of a basic automation script
+                name: 'PS5 Aim Assist - Advanced',
+                content: `// Advanced Aim Assist for PS5 Games
+// Compatible with Call of Duty, Apex Legends, and other FPS games
 
-function sampleAutomation() {
-    console.log('Starting sample automation...');
-    
-    // Example: Basic timing and logging
-    const startTime = Date.now();
-    
-    // Simulate some automation tasks
-    for (let i = 1; i <= 5; i++) {
-        console.log(\`Step \${i}: Executing automation task...\`);
-        
-        // Simulate task execution time
-        const taskStart = Date.now();
-        while (Date.now() - taskStart < 100) {
-            // Simulate work
+#define AIM_SPEED 15
+#define AIM_RADIUS 8
+#define ANTI_RECOIL_STRENGTH 25
+#define RAPID_FIRE_SPEED 60
+
+int aim_step = 0;
+int recoil_counter = 0;
+
+main {
+    // Aim Assist when aiming down sights
+    if(get_val(PS4_L2) > 50) {
+        if(get_val(PS4_R2) > 50) {
+            // Both ADS and firing - apply recoil control + aim assist
+            combo_run(AIM_ASSIST_FIRE);
+            combo_run(ANTI_RECOIL);
+            combo_run(RAPID_FIRE);
+        } else {
+            // Just ADS - gentle aim assist
+            combo_run(AIM_ASSIST_ADS);
         }
-        
-        console.log(\`Step \${i}: Completed successfully\`);
     }
-    
-    const endTime = Date.now();
-    const duration = endTime - startTime;
-    
-    console.log(\`Automation completed in \${duration}ms\`);
-    return { success: true, duration: duration, steps: 5 };
 }
 
-// Configuration object
-const automationConfig = {
-    name: 'Sample Automation',
-    version: '1.0.0',
-    description: 'A basic automation script example',
-    author: 'Script Manager',
-    category: 'educational'
-};
+// Aim assist when firing
+combo AIM_ASSIST_FIRE {
+    if(aim_step == 0) {
+        set_val(PS4_RX, AIM_RADIUS);
+        set_val(PS4_RY, 0);
+    }
+    if(aim_step == 1) {
+        set_val(PS4_RX, 0);
+        set_val(PS4_RY, AIM_RADIUS);
+    }
+    if(aim_step == 2) {
+        set_val(PS4_RX, -AIM_RADIUS);
+        set_val(PS4_RY, 0);
+    }
+    if(aim_step == 3) {
+        set_val(PS4_RX, 0);
+        set_val(PS4_RY, -AIM_RADIUS);
+        aim_step = -1;
+    }
+    aim_step++;
+    wait(AIM_SPEED);
+}
 
-// Execute the automation
-try {
-    const result = sampleAutomation();
-    console.log('Automation result:', result);
-} catch (error) {
-    console.error('Automation failed:', error.message);
+// Gentler aim assist for ADS only
+combo AIM_ASSIST_ADS {
+    set_val(PS4_RX, (AIM_RADIUS/2) * sin(aim_step * 10));
+    set_val(PS4_RY, (AIM_RADIUS/2) * cos(aim_step * 10));
+    aim_step++;
+    wait(AIM_SPEED + 10);
+}
+
+// Anti-recoil control
+combo ANTI_RECOIL {
+    set_val(PS4_RY, get_val(PS4_RY) + ANTI_RECOIL_STRENGTH);
+    wait(20);
+}
+
+// Rapid fire
+combo RAPID_FIRE {
+    set_val(PS4_R2, 100);
+    wait(RAPID_FIRE_SPEED);
+    set_val(PS4_R2, 0);
+    wait(RAPID_FIRE_SPEED);
 }`,
-                category: 'general',
-                tags: ['sample', 'educational', 'automation'],
+                category: 'aim-assist',
+                tags: ['ps5', 'aim-assist', 'anti-recoil', 'cod'],
                 created: new Date().toISOString(),
                 modified: new Date().toISOString()
             };
@@ -211,7 +236,7 @@ try {
         if (this.currentScript) {
             document.getElementById('scriptName').value = this.currentScript.name;
             document.getElementById('scriptEditor').value = this.currentScript.content;
-            document.getElementById('scriptCategory').value = this.currentScript.category || 'general';
+            document.getElementById('scriptCategory').value = this.currentScript.category || 'aim-assist';
             document.getElementById('scriptTags').value = this.currentScript.tags ? this.currentScript.tags.join(', ') : '';
             
             this.updateScriptList();
@@ -222,27 +247,35 @@ try {
     createNewScript() {
         const newScript = {
             id: Date.now(),
-            name: 'Untitled Script',
-            content: `// New Automation Script
-// Enter your automation code here
+            name: 'New GPC Script',
+            content: `// New GPC Script for Cronus Zen
+// Enter your GPC code here
 
-function myAutomation() {
-    console.log('Starting automation...');
+#define BUTTON_THRESHOLD 50
+
+main {
+    // Main loop - runs continuously on Cronus Zen
     
-    // Your automation logic goes here
+    // Example: Basic button detection
+    if(get_val(PS4_L2) > BUTTON_THRESHOLD) {
+        // Left trigger pressed - add your logic here
+        combo_run(MY_COMBO);
+    }
     
-    console.log('Automation completed!');
-    return { success: true };
+    if(get_val(PS4_R2) > BUTTON_THRESHOLD) {
+        // Right trigger pressed - add your logic here
+    }
 }
 
-// Execute the automation
-try {
-    const result = myAutomation();
-    console.log('Result:', result);
-} catch (error) {
-    console.error('Error:', error.message);
+// Example combo sequence
+combo MY_COMBO {
+    // Add your combo steps here
+    set_val(PS4_RX, 10);  // Move right stick
+    wait(50);             // Wait 50ms
+    set_val(PS4_RX, 0);   // Reset stick
+    wait(50);
 }`,
-            category: 'general',
+            category: 'aim-assist',
             tags: ['new'],
             created: new Date().toISOString(),
             modified: new Date().toISOString()
@@ -372,11 +405,11 @@ try {
             return;
         }
 
-        const blob = new Blob([this.currentScript.content], { type: 'text/javascript' });
+        const blob = new Blob([this.currentScript.content], { type: 'text/plain' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${this.currentScript.name.replace(/[^a-z0-9]/gi, '_')}.js`;
+        a.download = `${this.currentScript.name.replace(/[^a-z0-9]/gi, '_')}.gpc`;
         a.click();
         URL.revokeObjectURL(url);
         
@@ -391,7 +424,7 @@ try {
                 id: Date.now(),
                 name: file.name.replace(/\.[^/.]+$/, ""), // Remove extension
                 content: content,
-                category: 'general',
+                category: 'aim-assist',
                 tags: ['uploaded'],
                 created: new Date().toISOString(),
                 modified: new Date().toISOString()
@@ -432,11 +465,11 @@ try {
     exportScript(id) {
         const script = this.scripts.find(s => s.id === id);
         if (script) {
-            const blob = new Blob([script.content], { type: 'text/javascript' });
+            const blob = new Blob([script.content], { type: 'text/plain' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${script.name.replace(/[^a-z0-9]/gi, '_')}.js`;
+            a.download = `${script.name.replace(/[^a-z0-9]/gi, '_')}.gpc`;
             a.click();
             URL.revokeObjectURL(url);
             

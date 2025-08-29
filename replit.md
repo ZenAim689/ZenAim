@@ -1,6 +1,6 @@
 # Overview
 
-The Script Management Platform is an educational web application designed to help users learn automation scripting concepts. It provides a browser-based environment for creating, managing, and executing JavaScript automation scripts with a user-friendly interface that includes a script editor, library management, and testing capabilities.
+The Cronus Zen GPC Script Manager is a specialized web application designed to help users create, manage, and organize GPC (GamePack Creator) scripts for Cronus Zen devices. It provides a browser-based environment for writing GPC scripts optimized for PS5 gaming, with features including aim assist, anti-recoil, rapid fire, and other automation capabilities.
 
 # User Preferences
 
@@ -13,7 +13,7 @@ Preferred communication style: Simple, everyday language.
 The frontend uses a traditional multi-page web application architecture built with vanilla JavaScript, HTML, and CSS. The main interface consists of:
 
 - **Static HTML Structure**: Uses Bootstrap 5 for responsive UI components and Font Awesome for icons
-- **Client-Side Script Management**: A JavaScript class-based architecture (`ScriptManager`) handles all frontend logic including script CRUD operations, configuration management, and local storage
+- **Client-Side Script Management**: A JavaScript class-based architecture (`ScriptManager`) handles all frontend logic including GPC script CRUD operations, configuration management, and local storage
 - **Component-Based Layout**: Sidebar navigation for script library, main editor area, console output, and configuration panels
 - **Local Storage Persistence**: Scripts and configuration are stored in browser localStorage for persistence across sessions
 
@@ -22,7 +22,7 @@ The frontend uses a traditional multi-page web application architecture built wi
 The backend is a lightweight Python HTTP server that serves static files and handles basic file operations:
 
 - **Simple HTTP Server**: Custom `BaseHTTPRequestHandler` implementation for serving static content and handling API requests
-- **File Upload Handling**: Supports script file uploads with basic security checks to prevent directory traversal
+- **File Upload Handling**: Supports .gpc file uploads with basic security checks to prevent directory traversal
 - **API Endpoints**: RESTful endpoints for script management operations (`/api/upload`, `/api/save-script`, `/api/load-scripts`)
 - **Static File Serving**: Serves HTML, CSS, JS, and documentation files directly from the filesystem
 
@@ -30,8 +30,8 @@ The backend is a lightweight Python HTTP server that serves static files and han
 
 The application uses a hybrid storage approach:
 
-- **Client-Side Storage**: Browser localStorage for user scripts, configuration, and session data
-- **Server-Side File System**: Basic file operations for script uploads and downloads
+- **Client-Side Storage**: Browser localStorage for user GPC scripts, configuration, and session data
+- **Server-Side File System**: Basic file operations for GPC script uploads and downloads
 - **No Database**: Simple file-based storage without traditional database requirements
 
 ## Script Execution Environment

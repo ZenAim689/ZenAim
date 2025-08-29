@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Script Management Platform</title>
+    <title>Cronus Zen GPC Script Manager</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
@@ -13,7 +13,7 @@
         <div class="container">
             <a class="navbar-brand" href="#">
                 <i class="fas fa-cogs me-2"></i>
-                Script Management Platform
+                Cronus Zen GPC Manager
             </a>
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#helpModal">
@@ -29,15 +29,15 @@
             <div class="col-md-3">
                 <div class="card">
                     <div class="card-header">
-                        <h5><i class="fas fa-folder-open me-2"></i>Script Library</h5>
+                        <h5><i class="fas fa-folder-open me-2"></i>GPC Script Library</h5>
                     </div>
                     <div class="card-body">
                         <div class="d-grid gap-2 mb-3">
                             <button class="btn btn-success" onclick="showUploadModal()">
-                                <i class="fas fa-upload me-2"></i>Upload Script
+                                <i class="fas fa-upload me-2"></i>Upload GPC Script
                             </button>
                             <button class="btn btn-primary" onclick="createNewScript()">
-                                <i class="fas fa-plus me-2"></i>New Script
+                                <i class="fas fa-plus me-2"></i>New GPC Script
                             </button>
                         </div>
                         <div id="scriptList" class="list-group">
@@ -78,7 +78,7 @@
                 <!-- Editor Panel -->
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5><i class="fas fa-code me-2"></i>Script Editor</h5>
+                        <h5><i class="fas fa-code me-2"></i>GPC Script Editor</h5>
                         <div>
                             <button class="btn btn-success btn-sm" onclick="saveCurrentScript()">
                                 <i class="fas fa-save me-1"></i>Save
@@ -96,37 +96,42 @@
                             <input type="text" class="form-control" id="scriptName" placeholder="Script Name" value="Untitled Script">
                         </div>
                         <div class="mb-3">
-                            <textarea class="form-control" id="scriptEditor" rows="20" placeholder="// Enter your automation script here...
-// Example:
-function myAutomationScript() {
-    // Your automation logic here
-    console.log('Script executed successfully!');
-    
-    // Example automation tasks:
-    // - Mouse movements
-    // - Keyboard inputs
-    // - Delays and timing
-    // - Conditional logic
-    
-    return 'Script completed';
+                            <textarea class="form-control" id="scriptEditor" rows="20" placeholder="// Enter your GPC script here...
+// Example Aim Assist for PS5:
+#define AIM_SPEED 15
+#define AIM_RADIUS 8
+int aim_step = 0;
+
+main {
+    if(get_val(PS4_L2)) {  // When aiming down sights
+        combo_run(AIM_ASSIST);
+    }
 }
 
-// Call the function
-myAutomationScript();"></textarea>
+combo AIM_ASSIST {
+    if(aim_step == 0) {
+        set_val(PS4_RX, AIM_RADIUS);
+        set_val(PS4_RY, 0);
+    }
+    // Add more steps...
+    aim_step++;
+    wait(AIM_SPEED);
+}"></textarea>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
                                 <label for="scriptCategory" class="form-label">Category</label>
                                 <select class="form-select" id="scriptCategory">
-                                    <option value="general">General Automation</option>
-                                    <option value="productivity">Productivity</option>
-                                    <option value="testing">Testing</option>
-                                    <option value="utilities">Utilities</option>
+                                    <option value="aim-assist">Aim Assist</option>
+                                    <option value="anti-recoil">Anti-Recoil</option>
+                                    <option value="rapid-fire">Rapid Fire</option>
+                                    <option value="movement">Movement</option>
+                                    <option value="combo">Multi-Feature</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
                                 <label for="scriptTags" class="form-label">Tags</label>
-                                <input type="text" class="form-control" id="scriptTags" placeholder="automation, productivity, etc.">
+                                <input type="text" class="form-control" id="scriptTags" placeholder="ps5, cod, apex, etc.">
                             </div>
                         </div>
                     </div>
@@ -166,17 +171,17 @@ myAutomationScript();"></textarea>
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Upload Script</h5>
+                    <h5 class="modal-title">Upload GPC Script</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="fileInput" class="form-label">Select Script File</label>
-                        <input type="file" class="form-control" id="fileInput" accept=".js,.txt">
+                        <label for="fileInput" class="form-label">Select GPC Script File</label>
+                        <input type="file" class="form-control" id="fileInput" accept=".gpc,.txt">
                     </div>
                     <div class="alert alert-info">
                         <i class="fas fa-info-circle me-2"></i>
-                        Supported formats: .js, .txt
+                        Supported formats: .gpc, .txt
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -200,26 +205,26 @@ myAutomationScript();"></textarea>
                         <div class="col-md-6">
                             <h6>Getting Started</h6>
                             <ul>
-                                <li>Create new scripts using the "New Script" button</li>
-                                <li>Upload existing scripts from your computer</li>
-                                <li>Use the test environment to validate scripts</li>
-                                <li>Configure execution parameters in the sidebar</li>
+                                <li>Create new GPC scripts using the "New GPC Script" button</li>
+                                <li>Upload existing .gpc files from your computer</li>
+                                <li>Use the test environment to validate GPC syntax</li>
+                                <li>Configure Cronus Zen execution parameters</li>
                             </ul>
                         </div>
                         <div class="col-md-6">
                             <h6>Script Guidelines</h6>
                             <ul>
-                                <li>Use JavaScript syntax for automation logic</li>
-                                <li>Include proper error handling</li>
-                                <li>Add comments for complex operations</li>
-                                <li>Test scripts before deployment</li>
+                                <li>Use GPC syntax based on C language</li>
+                                <li>Test with get_val() and set_val() functions</li>
+                                <li>Use combo sequences for complex actions</li>
+                                <li>Compile scripts before deploying to Cronus Zen</li>
                             </ul>
                         </div>
                     </div>
                     <div class="alert alert-warning mt-3">
                         <i class="fas fa-exclamation-triangle me-2"></i>
-                        <strong>Important:</strong> This platform is designed for educational and legitimate automation purposes only. 
-                        Please ensure compliance with applicable terms of service and policies.
+                        <strong>Important:</strong> This platform is for creating GPC scripts for Cronus Zen devices. 
+                        Please ensure compliance with game terms of service and fair play policies when using scripts.
                     </div>
                 </div>
             </div>

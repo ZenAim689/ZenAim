@@ -1,0 +1,26 @@
+// Anti-Recoil Script for PS5 FPS Games
+// Automatically compensates for weapon recoil when firing
+
+#define RECOIL_STRENGTH_X 0    // Horizontal recoil compensation
+#define RECOIL_STRENGTH_Y 22   // Vertical recoil compensation
+#define RECOIL_DELAY 25        // Delay between recoil adjustments
+
+main {
+    // Apply anti-recoil when firing (R2 trigger pressed)
+    if(get_val(PS4_R2) > 50) {
+        combo_run(ANTI_RECOIL);
+    }
+}
+
+// Anti-recoil compensation
+combo ANTI_RECOIL {
+    // Pull down on right stick to counter upward recoil
+    set_val(PS4_RY, get_val(PS4_RY) + RECOIL_STRENGTH_Y);
+    
+    // Optional: Horizontal recoil compensation
+    if(RECOIL_STRENGTH_X != 0) {
+        set_val(PS4_RX, get_val(PS4_RX) + RECOIL_STRENGTH_X);
+    }
+    
+    wait(RECOIL_DELAY);
+}

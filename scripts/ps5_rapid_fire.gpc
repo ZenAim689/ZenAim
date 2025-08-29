@@ -1,0 +1,20 @@
+// Rapid Fire Script for PS5 Semi-Automatic Weapons
+// Converts semi-auto weapons to full-auto firing
+
+#define FIRE_RATE 60    // Milliseconds between shots (lower = faster)
+#define MIN_TRIGGER 50  // Minimum trigger pressure to activate
+
+main {
+    // Activate rapid fire when R2 trigger is pressed
+    if(get_val(PS4_R2) > MIN_TRIGGER) {
+        combo_run(RAPID_FIRE);
+    }
+}
+
+// Rapid fire sequence
+combo RAPID_FIRE {
+    set_val(PS4_R2, 100);    // Full trigger press
+    wait(FIRE_RATE);         // Wait between shots
+    set_val(PS4_R2, 0);      // Release trigger
+    wait(FIRE_RATE);         // Wait before next shot
+}
