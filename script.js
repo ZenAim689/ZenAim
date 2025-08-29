@@ -780,6 +780,132 @@ combo MY_COMBO {
         document.body.appendChild(container);
         return container;
     }
+
+    downloadAllScripts() {
+        if (this.scripts.length === 0) {
+            this.showNotification('No scripts to download', 'warning');
+            return;
+        }
+
+        // Create a ZIP-like structure by downloading individual files
+        this.scripts.forEach((script, index) => {
+            setTimeout(() => {
+                const blob = new Blob([script.content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${script.name.replace(/[^a-z0-9]/gi, '_')}.gpc`;
+                a.click();
+                URL.revokeObjectURL(url);
+            }, index * 200); // Stagger downloads
+        });
+        
+        this.showNotification(`Downloading ${this.scripts.length} GPC scripts...`, 'success');
+    }
+
+    copyToClipboard() {
+        if (!this.currentScript) {
+            this.showNotification('No script selected to copy', 'warning');
+            return;
+        }
+
+        navigator.clipboard.writeText(this.currentScript.content).then(() => {
+            this.showNotification('Script copied to clipboard!', 'success');
+        }).catch(() => {
+            // Fallback for older browsers
+            const textArea = document.createElement('textarea');
+            textArea.value = this.currentScript.content;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            this.showNotification('Script copied to clipboard!', 'success');
+        });
+    }
+
+    downloadByCategory() {
+        const categories = [...new Set(this.scripts.map(s => s.category))];
+        
+        categories.forEach((category, catIndex) => {
+            const categoryScripts = this.scripts.filter(s => s.category === category);
+            
+            categoryScripts.forEach((script, scriptIndex) => {
+                setTimeout(() => {
+                    const blob = new Blob([script.content], { type: 'text/plain' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${category}_${script.name.replace(/[^a-z0-9]/gi, '_')}.gpc`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                }, (catIndex * categoryScripts.length + scriptIndex) * 200);
+            });
+        });
+        
+        this.showNotification(`Downloading scripts organized by category...`, 'success');
+    }
+
+    exportAsJSON() {
+        const exportData = {
+            exportDate: new Date().toISOString(),
+            scriptCount: this.scripts.length,
+            scripts: this.scripts,
+            config: this.config
+        };
+
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'cronus_zen_script_library.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        
+        this.showNotification('Script library exported as JSON!', 'success');
+    }
+
+    generateReadme() {
+        let readmeContent = `# Cronus Zen GPC Script Library\n\n`;
+        readmeContent += `Generated: ${new Date().toLocaleString()}\n`;
+        readmeContent += `Total Scripts: ${this.scripts.length}\n\n`;
+        
+        const categories = [...new Set(this.scripts.map(s => s.category))];
+        
+        categories.forEach(category => {
+            const categoryScripts = this.scripts.filter(s => s.category === category);
+            readmeContent += `## ${category.charAt(0).toUpperCase() + category.slice(1)} Scripts\n\n`;
+            
+            categoryScripts.forEach(script => {
+                readmeContent += `### ${script.name}\n`;
+                readmeContent += `- **Category**: ${script.category}\n`;
+                readmeContent += `- **Tags**: ${script.tags ? script.tags.join(', ') : 'None'}\n`;
+                readmeContent += `- **Created**: ${new Date(script.created).toLocaleDateString()}\n`;
+                readmeContent += `- **Modified**: ${new Date(script.modified).toLocaleDateString()}\n`;
+                readmeContent += `- **File**: ${script.name.replace(/[^a-z0-9]/gi, '_')}.gpc\n\n`;
+            });
+        });
+        
+        readmeContent += `## Installation Instructions\n\n`;
+        readmeContent += `1. Download the desired .gpc files\n`;
+        readmeContent += `2. Open Zen Studio on your computer\n`;
+        readmeContent += `3. Load the .gpc file into Zen Studio\n`;
+        readmeContent += `4. Compile and deploy to your Cronus Zen device\n`;
+        readmeContent += `5. Configure your PS5 controller and enjoy!\n\n`;
+        readmeContent += `## Important Notes\n\n`;
+        readmeContent += `- All scripts are optimized for PS5 gaming\n`;
+        readmeContent += `- Use responsibly and follow game terms of service\n`;
+        readmeContent += `- Test scripts in practice modes first\n`;
+
+        const blob = new Blob([readmeContent], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'GPC_Scripts_README.md';
+        a.click();
+        URL.revokeObjectURL(url);
+        
+        this.showNotification('README file generated and downloaded!', 'success');
+    }
 }
 
 // Global functions for HTML onclick handlers
@@ -819,6 +945,39 @@ function testScript() {
 
 function downloadScript() {
     scriptManager.downloadScript();
+}
+
+function downloadAllScripts() {
+    scriptManager.downloadAllScripts();
+}
+
+function showDownloadModal() {
+    const modal = new bootstrap.Modal(document.getElementById('downloadModal'));
+    modal.show();
+}
+
+function downloadCurrentScript() {
+    scriptManager.downloadScript();
+}
+
+function copyCurrentScript() {
+    scriptManager.copyToClipboard();
+}
+
+function copyToClipboard() {
+    scriptManager.copyToClipboard();
+}
+
+function downloadByCategory() {
+    scriptManager.downloadByCategory();
+}
+
+function exportAsJSON() {
+    scriptManager.exportAsJSON();
+}
+
+function generateReadme() {
+    scriptManager.generateReadme();
 }
 
 // Initialize the script manager when the page loads
