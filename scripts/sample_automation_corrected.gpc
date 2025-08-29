@@ -1,0 +1,49 @@
+// Sample Automation Script - CORRECTED for Cronus Zen
+// This is proper GPC syntax, not JavaScript
+
+#define AUTOMATION_DELAY 100
+#define STEP_DELAY 50
+
+int automation_step = 0;
+int loop_counter = 0;
+
+main {
+    // Basic automation - runs when L1 is held
+    if(get_val(PS4_L1)) {
+        combo_run(SAMPLE_AUTOMATION);
+    }
+    
+    // Reset when L1 is released
+    if(!get_val(PS4_L1)) {
+        automation_step = 0;
+        loop_counter = 0;
+    }
+}
+
+// Sample automation sequence
+combo SAMPLE_AUTOMATION {
+    // Step 1: Basic timing and movement
+    if(automation_step == 0) {
+        set_val(PS4_RX, 20);
+        automation_step = 1;
+    }
+    // Step 2: Continue automation
+    else if(automation_step == 1) {
+        set_val(PS4_RY, 15);
+        automation_step = 2;
+    }
+    // Step 3: Reset and loop
+    else if(automation_step == 2) {
+        set_val(PS4_RX, 0);
+        set_val(PS4_RY, 0);
+        automation_step = 0;
+        loop_counter++;
+        
+        // Stop after 10 loops to prevent infinite automation
+        if(loop_counter >= 10) {
+            automation_step = -1; // Stop automation
+        }
+    }
+    
+    wait(STEP_DELAY);
+}
