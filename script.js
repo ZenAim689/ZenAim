@@ -171,7 +171,258 @@ combo RAPID_FIRE {
                 modified: new Date().toISOString()
             };
 
+            // Add movement script template
+            const movementScript = {
+                id: Date.now() + 1,
+                name: 'PS5 Advanced Movement',
+                content: `// Advanced Movement Script for PS5 FPS Games
+// Includes slide cancel, jump shot, and advanced movement techniques
+
+#define SLIDE_CANCEL_SPEED 80
+#define JUMP_SHOT_DELAY 50
+#define CROUCH_SHOT_SPEED 40
+
+main {
+    // Slide Cancel (Circle + L3 pressed together)
+    if(get_val(PS4_CIRCLE) && get_val(PS4_L3)) {
+        combo_run(SLIDE_CANCEL);
+    }
+    
+    // Jump Shot (X + R2 for better accuracy while jumping)
+    if(get_val(PS4_CROSS) && get_val(PS4_R2) > 50) {
+        combo_run(JUMP_SHOT);
+    }
+    
+    // Drop Shot (Crouch while firing for better stability)
+    if(get_val(PS4_R2) > 50 && get_val(PS4_R3)) {
+        combo_run(DROP_SHOT);
+    }
+    
+    // Quick Peek (L1 + Right stick for corner peeking)
+    if(get_val(PS4_L1) && abs(get_val(PS4_RX)) > 50) {
+        combo_run(QUICK_PEEK);
+    }
+}
+
+// Slide cancel for better movement
+combo SLIDE_CANCEL {
+    set_val(PS4_CIRCLE, 100);        // Slide
+    wait(SLIDE_CANCEL_SPEED);
+    set_val(PS4_CIRCLE, 0);
+    set_val(PS4_CROSS, 100);         // Jump to cancel slide
+    wait(60);
+    set_val(PS4_CROSS, 0);
+    wait(100);
+}
+
+// Jump shot for aerial accuracy
+combo JUMP_SHOT {
+    set_val(PS4_CROSS, 100);         // Jump
+    wait(JUMP_SHOT_DELAY);
+    set_val(PS4_CROSS, 0);
+    // Slight downward aim compensation while in air
+    set_val(PS4_RY, get_val(PS4_RY) + 15);
+    wait(100);
+}
+
+// Drop shot for ground stability
+combo DROP_SHOT {
+    set_val(PS4_R3, 100);            // Crouch
+    wait(CROUCH_SHOT_SPEED);
+    // Slight upward aim compensation
+    set_val(PS4_RY, get_val(PS4_RY) - 10);
+    wait(50);
+}
+
+// Quick peek for corner advantage
+combo QUICK_PEEK {
+    // Quick strafe movement
+    if(get_val(PS4_RX) > 0) {
+        set_val(PS4_LX, 100);        // Strafe right
+    } else {
+        set_val(PS4_LX, -100);       // Strafe left
+    }
+    wait(150);
+    set_val(PS4_LX, 0);              // Stop strafe
+    wait(100);
+}`,
+                category: 'movement',
+                tags: ['ps5', 'movement', 'slide-cancel', 'jump-shot'],
+                created: new Date().toISOString(),
+                modified: new Date().toISOString()
+            };
+
+            // Add anti-recoil script template
+            const antiRecoilScript = {
+                id: Date.now() + 2,
+                name: 'PS5 Anti-Recoil Master',
+                content: `// Anti-Recoil Script for PS5 FPS Games
+// Automatically compensates for weapon recoil when firing
+
+#define RECOIL_STRENGTH_X 0    // Horizontal recoil compensation
+#define RECOIL_STRENGTH_Y 22   // Vertical recoil compensation
+#define RECOIL_DELAY 25        // Delay between recoil adjustments
+
+main {
+    // Apply anti-recoil when firing (R2 trigger pressed)
+    if(get_val(PS4_R2) > 50) {
+        combo_run(ANTI_RECOIL);
+    }
+}
+
+// Anti-recoil compensation
+combo ANTI_RECOIL {
+    // Pull down on right stick to counter upward recoil
+    set_val(PS4_RY, get_val(PS4_RY) + RECOIL_STRENGTH_Y);
+    
+    // Optional: Horizontal recoil compensation
+    if(RECOIL_STRENGTH_X != 0) {
+        set_val(PS4_RX, get_val(PS4_RX) + RECOIL_STRENGTH_X);
+    }
+    
+    wait(RECOIL_DELAY);
+}`,
+                category: 'anti-recoil',
+                tags: ['ps5', 'anti-recoil', 'stability'],
+                created: new Date().toISOString(),
+                modified: new Date().toISOString()
+            };
+
+            // Add rapid fire script template  
+            const rapidFireScript = {
+                id: Date.now() + 3,
+                name: 'PS5 Rapid Fire Pro',
+                content: `// Rapid Fire Script for PS5 Semi-Automatic Weapons
+// Converts semi-auto weapons to full-auto firing
+
+#define FIRE_RATE 60    // Milliseconds between shots (lower = faster)
+#define MIN_TRIGGER 50  // Minimum trigger pressure to activate
+
+main {
+    // Activate rapid fire when R2 trigger is pressed
+    if(get_val(PS4_R2) > MIN_TRIGGER) {
+        combo_run(RAPID_FIRE);
+    }
+}
+
+// Rapid fire sequence
+combo RAPID_FIRE {
+    set_val(PS4_R2, 100);    // Full trigger press
+    wait(FIRE_RATE);         // Wait between shots
+    set_val(PS4_R2, 0);      // Release trigger
+    wait(FIRE_RATE);         // Wait before next shot
+}`,
+                category: 'rapid-fire',
+                tags: ['ps5', 'rapid-fire', 'semi-auto'],
+                created: new Date().toISOString(),
+                modified: new Date().toISOString()
+            };
+
+            // Add combo script template
+            const comboScript = {
+                id: Date.now() + 4,
+                name: 'PS5 Ultimate Combo',
+                content: `// Master Combo Script for PS5 - All Features Combined
+// Includes Aim Assist, Anti-Recoil, Rapid Fire, and Movement
+
+// Configuration Constants
+#define AIM_ASSIST_SPEED 15
+#define AIM_ASSIST_RADIUS 6
+#define ANTI_RECOIL_X 0
+#define ANTI_RECOIL_Y 25
+#define RAPID_FIRE_SPEED 65
+#define SLIDE_CANCEL_SPEED 80
+
+int aim_step = 0;
+
+main {
+    // Aim Assist + Anti-Recoil when ADS (L2)
+    if(get_val(PS4_L2) > 50) {
+        
+        // If also firing (R2), apply full combo
+        if(get_val(PS4_R2) > 50) {
+            combo_run(AIM_ASSIST_FIRE);
+            combo_run(ANTI_RECOIL);
+            combo_run(RAPID_FIRE);
+        } else {
+            // Just ADS - gentle aim assist only
+            combo_run(AIM_ASSIST_ADS);
+        }
+    }
+    
+    // Slide Cancel on Circle + L3
+    if(get_val(PS4_CIRCLE) && get_val(PS4_L3)) {
+        combo_run(SLIDE_CANCEL);
+    }
+}
+
+// Aim assist when firing
+combo AIM_ASSIST_FIRE {
+    if(aim_step == 0) {
+        set_val(PS4_RX, AIM_ASSIST_RADIUS);
+        set_val(PS4_RY, 0);
+    }
+    if(aim_step == 1) {
+        set_val(PS4_RX, 0);
+        set_val(PS4_RY, AIM_ASSIST_RADIUS);
+    }
+    if(aim_step == 2) {
+        set_val(PS4_RX, -AIM_ASSIST_RADIUS);
+        set_val(PS4_RY, 0);
+    }
+    if(aim_step == 3) {
+        set_val(PS4_RX, 0);
+        set_val(PS4_RY, -AIM_ASSIST_RADIUS);
+        aim_step = -1;
+    }
+    aim_step++;
+    wait(AIM_ASSIST_SPEED);
+}
+
+// Gentle aim assist for ADS only
+combo AIM_ASSIST_ADS {
+    set_val(PS4_RX, (AIM_ASSIST_RADIUS/3) * sin(aim_step * 8));
+    set_val(PS4_RY, (AIM_ASSIST_RADIUS/3) * cos(aim_step * 8));
+    aim_step++;
+    wait(AIM_ASSIST_SPEED + 15);
+}
+
+// Anti-recoil compensation
+combo ANTI_RECOIL {
+    set_val(PS4_RY, get_val(PS4_RY) + ANTI_RECOIL_Y);
+    set_val(PS4_RX, get_val(PS4_RX) + ANTI_RECOIL_X);
+    wait(20);
+}
+
+// Rapid fire for semi-auto weapons
+combo RAPID_FIRE {
+    set_val(PS4_R2, 100);
+    wait(RAPID_FIRE_SPEED);
+    set_val(PS4_R2, 0);
+    wait(RAPID_FIRE_SPEED);
+}
+
+// Slide cancel for better movement
+combo SLIDE_CANCEL {
+    set_val(PS4_CIRCLE, 100);    // Slide
+    wait(SLIDE_CANCEL_SPEED);
+    set_val(PS4_CIRCLE, 0);
+    set_val(PS4_CROSS, 100);     // Jump to cancel
+    wait(50);
+    set_val(PS4_CROSS, 0);
+    wait(100);
+}`,
+                category: 'combo',
+                tags: ['ps5', 'combo', 'all-features', 'pro'],
+                created: new Date().toISOString(),
+                modified: new Date().toISOString()
+            };
+
             this.scripts.push(sampleScript);
+            this.scripts.push(movementScript);
+            this.scripts.push(antiRecoilScript);
+            this.scripts.push(rapidFireScript);
+            this.scripts.push(comboScript);
             this.saveScripts();
             this.updateScriptList();
             this.selectScript(sampleScript.id);

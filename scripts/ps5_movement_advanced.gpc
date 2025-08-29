@@ -1,0 +1,71 @@
+// Advanced Movement Script for PS5 FPS Games
+// Includes slide cancel, jump shot, and advanced movement techniques
+
+#define SLIDE_CANCEL_SPEED 80
+#define JUMP_SHOT_DELAY 50
+#define CROUCH_SHOT_SPEED 40
+
+main {
+    // Slide Cancel (Circle + L3 pressed together)
+    if(get_val(PS4_CIRCLE) && get_val(PS4_L3)) {
+        combo_run(SLIDE_CANCEL);
+    }
+    
+    // Jump Shot (X + R2 for better accuracy while jumping)
+    if(get_val(PS4_CROSS) && get_val(PS4_R2) > 50) {
+        combo_run(JUMP_SHOT);
+    }
+    
+    // Drop Shot (Crouch while firing for better stability)
+    if(get_val(PS4_R2) > 50 && get_val(PS4_R3)) {
+        combo_run(DROP_SHOT);
+    }
+    
+    // Quick Peek (L1 + Right stick for corner peeking)
+    if(get_val(PS4_L1) && abs(get_val(PS4_RX)) > 50) {
+        combo_run(QUICK_PEEK);
+    }
+}
+
+// Slide cancel for better movement
+combo SLIDE_CANCEL {
+    set_val(PS4_CIRCLE, 100);        // Slide
+    wait(SLIDE_CANCEL_SPEED);
+    set_val(PS4_CIRCLE, 0);
+    set_val(PS4_CROSS, 100);         // Jump to cancel slide
+    wait(60);
+    set_val(PS4_CROSS, 0);
+    wait(100);
+}
+
+// Jump shot for aerial accuracy
+combo JUMP_SHOT {
+    set_val(PS4_CROSS, 100);         // Jump
+    wait(JUMP_SHOT_DELAY);
+    set_val(PS4_CROSS, 0);
+    // Slight downward aim compensation while in air
+    set_val(PS4_RY, get_val(PS4_RY) + 15);
+    wait(100);
+}
+
+// Drop shot for ground stability
+combo DROP_SHOT {
+    set_val(PS4_R3, 100);            // Crouch
+    wait(CROUCH_SHOT_SPEED);
+    // Slight upward aim compensation
+    set_val(PS4_RY, get_val(PS4_RY) - 10);
+    wait(50);
+}
+
+// Quick peek for corner advantage
+combo QUICK_PEEK {
+    // Quick strafe movement
+    if(get_val(PS4_RX) > 0) {
+        set_val(PS4_LX, 100);        // Strafe right
+    } else {
+        set_val(PS4_LX, -100);       // Strafe left
+    }
+    wait(150);
+    set_val(PS4_LX, 0);              // Stop strafe
+    wait(100);
+}
