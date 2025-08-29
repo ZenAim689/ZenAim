@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Script Management Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-cogs me-2"></i>
+                Script Management Platform
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#helpModal">
+                    <i class="fas fa-question-circle"></i> Help
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-folder-open me-2"></i>Script Library</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2 mb-3">
+                            <button class="btn btn-success" onclick="showUploadModal()">
+                                <i class="fas fa-upload me-2"></i>Upload Script
+                            </button>
+                            <button class="btn btn-primary" onclick="createNewScript()">
+                                <i class="fas fa-plus me-2"></i>New Script
+                            </button>
+                        </div>
+                        <div id="scriptList" class="list-group">
+                            <!-- Scripts will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuration Panel -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5><i class="fas fa-cog me-2"></i>Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="executionDelay" class="form-label">Execution Delay (ms)</label>
+                            <input type="number" class="form-control" id="executionDelay" value="100" min="1">
+                        </div>
+                        <div class="mb-3">
+                            <label for="loopCount" class="form-label">Loop Count</label>
+                            <input type="number" class="form-control" id="loopCount" value="1" min="1">
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="enableLogging">
+                            <label class="form-check-label" for="enableLogging">
+                                Enable Logging
+                            </label>
+                        </div>
+                        <button class="btn btn-outline-primary w-100" onclick="saveConfiguration()">
+                            <i class="fas fa-save me-2"></i>Save Config
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9">
+                <!-- Editor Panel -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-code me-2"></i>Script Editor</h5>
+                        <div>
+                            <button class="btn btn-success btn-sm" onclick="saveCurrentScript()">
+                                <i class="fas fa-save me-1"></i>Save
+                            </button>
+                            <button class="btn btn-info btn-sm" onclick="testScript()">
+                                <i class="fas fa-play me-1"></i>Test
+                            </button>
+                            <button class="btn btn-warning btn-sm" onclick="downloadScript()">
+                                <i class="fas fa-download me-1"></i>Download
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="scriptName" placeholder="Script Name" value="Untitled Script">
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" id="scriptEditor" rows="20" placeholder="// Enter your automation script here...
+// Example:
+function myAutomationScript() {
+    // Your automation logic here
+    console.log('Script executed successfully!');
+    
+    // Example automation tasks:
+    // - Mouse movements
+    // - Keyboard inputs
+    // - Delays and timing
+    // - Conditional logic
+    
+    return 'Script completed';
+}
+
+// Call the function
+myAutomationScript();"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="scriptCategory" class="form-label">Category</label>
+                                <select class="form-select" id="scriptCategory">
+                                    <option value="general">General Automation</option>
+                                    <option value="productivity">Productivity</option>
+                                    <option value="testing">Testing</option>
+                                    <option value="utilities">Utilities</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="scriptTags" class="form-label">Tags</label>
+                                <input type="text" class="form-control" id="scriptTags" placeholder="automation, productivity, etc.">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testing Environment -->
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5><i class="fas fa-flask me-2"></i>Testing Environment</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Console Output</h6>
+                                <div id="consoleOutput" class="console-output">
+                                    <div class="text-muted">Ready for testing...</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Execution Status</h6>
+                                <div id="executionStatus" class="execution-status">
+                                    <div class="status-idle">
+                                        <i class="fas fa-circle text-secondary me-2"></i>
+                                        Idle
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Script</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="fileInput" class="form-label">Select Script File</label>
+                        <input type="file" class="form-control" id="fileInput" accept=".js,.txt">
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Supported formats: .js, .txt
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="uploadScript()">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal fade" id="helpModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Help & Documentation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Getting Started</h6>
+                            <ul>
+                                <li>Create new scripts using the "New Script" button</li>
+                                <li>Upload existing scripts from your computer</li>
+                                <li>Use the test environment to validate scripts</li>
+                                <li>Configure execution parameters in the sidebar</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Script Guidelines</h6>
+                            <ul>
+                                <li>Use JavaScript syntax for automation logic</li>
+                                <li>Include proper error handling</li>
+                                <li>Add comments for complex operations</li>
+                                <li>Test scripts before deployment</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Important:</strong> This platform is designed for educational and legitimate automation purposes only. 
+                        Please ensure compliance with applicable terms of service and policies.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
