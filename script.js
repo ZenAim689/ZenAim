@@ -1,4 +1,4 @@
-// Cronus Zen GPC Script Manager - Main JavaScript
+// Villain - Main JavaScript
 
 class ScriptManager {
     constructor() {
@@ -857,7 +857,7 @@ combo MY_COMBO {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'cronus_zen_script_library.json';
+        a.download = 'villain_script_library.json';
         a.click();
         URL.revokeObjectURL(url);
         
@@ -865,7 +865,7 @@ combo MY_COMBO {
     }
 
     generateReadme() {
-        let readmeContent = `# Cronus Zen GPC Script Library\n\n`;
+        let readmeContent = `# Villain GPC Script Library\n\n`;
         readmeContent += `Generated: ${new Date().toLocaleString()}\n`;
         readmeContent += `Total Scripts: ${this.scripts.length}\n\n`;
         
@@ -900,7 +900,7 @@ combo MY_COMBO {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'GPC_Scripts_README.md';
+        a.download = 'Villain_GPC_Scripts_README.md';
         a.click();
         URL.revokeObjectURL(url);
         

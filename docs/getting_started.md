@@ -1,10 +1,10 @@
-# Getting Started with Cronus Zen GPC Script Manager
+# Getting Started with Villain
 
-Welcome to the Cronus Zen GPC Script Manager! This guide will help you get started with creating, managing, and compiling GPC scripts for your Cronus Zen device.
+Welcome to Villain! This guide will help you get started with creating, managing, and compiling GPC scripts for your Cronus Zen device.
 
 ## Overview
 
-The Cronus Zen GPC Script Manager is designed to help you create and manage GPC (GamePack Creator) scripts for Cronus Zen devices. It provides a user-friendly interface for writing, testing, and organizing GPC scripts optimized for PS5 gaming.
+Villain is designed to help you create and manage GPC (GamePack Creator) scripts for Cronus Zen devices. It provides a user-friendly interface for writing, testing, and organizing GPC scripts optimized for PS5 gaming.
 
 ## Features
 

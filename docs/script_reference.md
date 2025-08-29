@@ -1,4 +1,4 @@
-# GPC Script Reference Guide
+# Villain GPC Script Reference Guide
 
 This reference guide provides comprehensive information about writing GPC scripts for Cronus Zen devices targeting PS5 gaming.
 

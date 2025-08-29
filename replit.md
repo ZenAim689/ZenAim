@@ -1,6 +1,6 @@
 # Overview
 
-The Cronus Zen GPC Script Manager is a specialized web application designed to help users create, manage, and organize GPC (GamePack Creator) scripts for Cronus Zen devices. It provides a browser-based environment for writing GPC scripts optimized for PS5 gaming, with features including aim assist, anti-recoil, rapid fire, and other automation capabilities.
+Villain is a specialized web application designed to help users create, manage, and organize GPC (GamePack Creator) scripts for Cronus Zen devices. It provides a browser-based environment for writing GPC scripts optimized for PS5 gaming, with features including aim assist, anti-recoil, rapid fire, and other automation capabilities.
 
 # User Preferences
 
